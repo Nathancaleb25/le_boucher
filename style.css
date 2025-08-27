@@ -1,0 +1,39 @@
+
+        /* Réduction hauteur NAV */
+        .navbar {
+            padding-top: 0.3rem;
+            padding-bottom: 0.3rem;
+        }
+        .navbar-brand img {
+            height: 60px; /* réduit le logo */
+            width: auto;
+        }
+
+        /* Réduction HEADER */
+        header {
+
+            padding-top: 20px;  /* hauteur réduite */
+            padding-bottom: 20px;
+        }
+        header h1 {
+            font-size: 2.5rem; /* taille de police réduite */
+            color: #fff; /* couleur du texte */
+            text-align: center;
+        }
+        
+  header{
+    background-image: url('../image/jeunes-chevres-debout-dans-un-pre.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+        /* Search bar */
+        .search-bar-container {
+            max-width: 500px; /* un peu plus courte */
+            margin: 0 auto;
+            padding: 10px 0; /* moins de padding */
+        }
+        .search-bar-input {
+            width: 100%;
+        }

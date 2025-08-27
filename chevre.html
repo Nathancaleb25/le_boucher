@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viande de Chèvre - Mon Boucher</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #ecb857;
+      --primary-hover: #f0a00c;
+      --dark-color: #212529;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar-brand img {
+      height: 80px;
+      width: auto;
+    }
+    
+    .product-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1599146141131-2bfd5eb7df89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      color: white;
+    }
+    
+    .product-detail {
+      padding: 80px 0;
+    }
+    
+    .product-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .specs-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .specs-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .specs-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .specs-list i {
+      color: var(--primary-color);
+      margin-right: 10px;
+    }
+    
+    .nutrition-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .nutrition-table th, .nutrition-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    .nutrition-table th {
+      background-color: #f8f9fa;
+    }
+    
+    .related-products {
+      background-color: #f8f9fa;
+      padding: 80px 0;
+    }
+    
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--dark-color);
+      font-weight: 600;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="image/logo-removebg-preview.png" alt="Logo Mon Boucher">
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse"
+              data-bs-target="#nav" aria-controls="nav"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="Produits.html">Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contacts</a></li>
+          <li class="nav-item"><a class="nav-link" href="À propos.html">À propos</a></li>
+        </ul>
+        
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item me-2">
+            <a class="btn btn-outline-primary" href="Connexion.html">Connexion</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary" href="Inscription.html">Inscription</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="product-hero text-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-4">Viande de Chèvre</h1>
+      <p class="lead">Découvrez notre sélection de viande de chèvre, une viande savoureuse et tendre, parfaite pour une cuisine raffinée et exotique</p>
+    </div>
+  </section>
+
+  <!-- Product Detail Section -->
+  <section class="product-detail">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 mb-5">
+          <div class="product-image">
+            <img src="image/i180162-la-viande.jpeg" class="img-fluid" alt="Viande de chèvre">
+          </div>
+        </div>
+        <div class="col-lg-6 mb-5">
+          <h2 class="mb-4">Chèvre de Qualité Supérieure</h2>
+          <p class="lead">Notre viande de chèvre provient d'élevages respectueux du bien-être animal, où les chèvres sont élevées en plein air et nourries avec une alimentation naturelle, garantissant une viande tendre et goûteuse.</p>
+          
+          <h4 class="mt-5 mb-4">Caractéristiques</h4>
+          <ul class="specs-list">
+            <li><i class="fas fa-check-circle"></i> <strong>Élevage:</strong> En plein air avec accès à des pâturages</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Alimentation:</strong> Herbe, foin et céréales sans OGM</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Âge:</strong> Chevreau de moins de 6 mois pour une viande tendre</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Race:</strong> Sélection des races les plus savoureuses</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Label:</strong> Certification Élevage en Plein Air</li>
+          </ul>
+          
+          <div class="mt-5">
+            <a href="Contact.html" class="btn btn-primary btn-lg me-3">Nous contacter</a>
+            <a href="Produits.html" class="btn btn-outline-primary btn-lg">Voir tous nos produits</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row mt-5">
+        <div class="col-12">
+          <h3 class="mb-4">Notre Sélection de Chèvre</h3>
+          <div class="row">
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1622542077789-66c7fcbcfae5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Gigot de chevreau">
+                <div class="card-body">
+                  <h5 class="card-title">Gigot de Chevreau</h5>
+                  <p class="card-text">Gigot tendre et savoureux, parfait pour les occasions spéciales.</p>
+                  <p class="fw-bold text-primary">26,90 €/kg</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1622542077813-0744da7b3368?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Épaule de chevreau">
+                <div class="card-body">
+                  <h5 class="card-title">Épaule de Chevreau</h5>
+                  <p class="card-text">Épaule fondante, idéale pour la cuisson lente et les ragoûts.</p>
+                  <p class="fw-bold text-primary">23,50 €/kg</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1622542077843-2c2c80f837a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Côtelettes de chevreau">
+                <div class="card-body">
+                  <h5 class="card-title">Côtelettes de Chevreau</h5>
+                  <p class="card-text">Côtelettes persillées, parfaites pour grillade au barbecue.</p>
+                  <p class="fw-bold text-primary">28,90 €/kg</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row mt-5">
+        <div class="col-lg-6">
+          <h3 class="mb-4">Valeurs Nutritionnelles</h3>
+          <p>La viande de chèvre est une viande maigre, riche en protéines de haute qualité et en nutriments essentiels, avec une teneur en matières grasses inférieure à la plupart des autres viandes rouges.</p>
+          
+          <table class="nutrition-table mt-4">
+            <tr>
+              <th>Nutriment</th>
+              <th>Valeur pour 100g</th>
+            </tr>
+            <tr>
+              <td>Calories</td>
+              <td>143 kcal</td>
+            </tr>
+            <tr>
+              <td>Protéines</td>
+              <td>27 g</td>
+            </tr>
+            <tr>
+              <td>Lipides</td>
+              <td>3.0 g</td>
+            </tr>
+            <tr>
+              <td>Fer</td>
+              <td>3.7 mg (21% AJR)</td>
+            </tr>
+            <tr>
+              <td>Zinc</td>
+              <td>4.0 mg (27% AJR)</td>
+            </tr>
+            <tr>
+              <td>Vitamine B12</td>
+              <td>1.1 mcg (46% AJR)</td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="mb-4">Conseils de Préparation</h3>
+          <p>Pour sublimer le goût unique de la viande de chèvre, nous vous recommandons:</p>
+          <ul class="specs-list">
+            <li><i class="fas fa-lightbulb"></i> Mariner avec de l'ail, du romarin et du jus de citron</li>
+            <li><i class="fas fa-lightbulb"></i> Cuisson lente à basse température pour attendrir la viande</li>
+            <li><i class="fas fa-lightbulb"></i> Utiliser des épices méditerranéennes (thym, origan, paprika)</li>
+            <li><i class="fas fa-lightbulb"></i> Accompagner de légumes méditerranéens (aubergines, poivrons)</li>
+            <li><i class="fas fa-lightbulb"></i> Pour les gigots, cuisson au four à feu doux</li>
+            <li><i class="fas fa-lightbulb"></i> Laisser reposer la viande avant de servir</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products Section -->
+  <section class="related-products">
+    <div class="container">
+      <h2 class="text-center mb-5">Découvrez aussi</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/trois-steaks-de-viande-fraiche-avec-table-en-bois-de-papier-craft-blanc-os.jpg" class="card-img-top" alt="Viandes de mouton">
+            <div class="card-body">
+              <h5 class="card-title">Nos Viandes de Mouton</h5>
+              <p class="card-text">Mouton savoureux et tendre, élevé en prairie.</p>
+              <a href="mouton.html" class="btn btn-primary">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/vue-rapprochee-des-viandes-rouges-crues-fraiches-sur-une-planche-a-decouper-en-bois-marron-et-des-ails-de-couteau-sur-fond-de-couleur-sombre.jpg" class="card-img-top" alt="Viandes de boeuf">
+            <div class="card-body">
+              <h5 class="card-title">Nos Viandes de Bœuf</h5>
+              <p class="card-text">Bœuf tendre et juteux, provenant des meilleurs élevages.</p>
+              <a href="boeuf.html" class="btn btn-primary">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/lapin1.webp" class="card-img-top" alt="Viandes de lapin">
+            <div class="card-body">
+              <h5 class="card-title">Nos Viandes de Lapin</h5>
+              <p class="card-text">Lapin tendre et délicat, une viande maigre et savoureuse.</p>
+              <a href="lapin.html" class="btn btn-primary">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>À propos de nous</h5>
+          <p>Boucherie artisanale proposant des viandes de qualité supérieure depuis 2010.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Liens rapides</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Accueil</a></li>
+            <li><a href="Produits.html" class="text-white">Produits</a></li>
+            <li><a href="Contact.html" class="text-white">Contact</a></li>
+            <li><a href="À propos.html" class="text-white">À propos</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <address>
+            <i class="fas fa-map-marker-alt me-2"></i> 123 Rue de la Boucherie, Paris<br>
+            <i class="fas fa-phone me-2"></i> +33 1 23 45 67 89<br>
+            <i class="fas fa-envelope me-2"></i> contact@monboucher.com
+          </address>
+        </div>
+      </div>
+      <hr class="my-4">
+      <p>&copy; 2023 Mon Boucher. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

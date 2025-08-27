@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viande de Mouton - Mon Boucher</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #ecb857;
+      --primary-hover: #f0a00c;
+      --dark-color: #212529;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar-brand img {
+      height: 80px;
+      width: auto;
+    }
+    
+    .product-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1596206678113-58ca2c051571?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      color: white;
+    }
+    
+    .product-detail {
+      padding: 80px 0;
+    }
+    
+    .product-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .specs-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .specs-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .specs-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .specs-list i {
+      color: var(--primary-color);
+      margin-right: 10px;
+    }
+    
+    .nutrition-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .nutrition-table th, .nutrition-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    .nutrition-table th {
+      background-color: #f8f9fa;
+    }
+    
+    .related-products {
+      background-color: #f8f9fa;
+      padding: 80px 0;
+    }
+    
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--dark-color);
+      font-weight: 600;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="image/logo-removebg-preview.png" alt="Logo Mon Boucher">
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse"
+              data-bs-target="#nav" aria-controls="nav"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="Produits.html">Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contacts</a></li>
+          <li class="nav-item"><a class="nav-link" href="À propos.html">À propos</a></li>
+        </ul>
+        
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item me-2">
+            <a class="btn btn-outline-primary" href="Connexion.html">Connexion</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary" href="Inscription.html">Inscription</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="product-hero text-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-4">Viande de Mouton</h1>
+      <p class="lead">Découvrez notre sélection de mouton élevé en prairie, une viande savoureuse et tendre</p>
+    </div>
+  </section>
+
+  <!-- Product Detail Section -->
+  <section class="product-detail">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 mb-5">
+          <div class="product-image">
+            <img src="image/trois-steaks-de-viande-fraiche-avec-table-en-bois-de-papier-craft-blanc-os.jpg" class="img-fluid" alt="Viande de mouton">
+          </div>
+        </div>
+        <div class="col-lg-6 mb-5">
+          <h2 class="mb-4">Mouton de Qualité Supérieure</h2>
+          <p class="lead">Notre mouton est élevé en prairie, avec une alimentation naturelle à base d'herbe et de foin, pour une viande au goût authentique et une texture incomparable.</p>
+          
+          <h4 class="mt-5 mb-4">Caractéristiques</h4>
+          <ul class="specs-list">
+            <li><i class="fas fa-check-circle"></i> <strong>Élevage:</strong> En prairie naturelle avec espace suffisant</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Alimentation:</strong> Herbe fraîche et foin de qualité</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Âge:</strong> Agneau de moins de 12 mois pour une viande tendre</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Race:</strong> Sélection des races les plus savoureuses</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Label:</strong> Certification Élevage en Plein Air</li>
+          </ul>
+          
+          <div class="mt-5">
+            <a href="Contact.html" class="btn btn-primary btn-lg me-3">Nous contacter</a>
+            <a href="Produits.html" class="btn btn-outline-primary btn-lg">Voir tous nos produits</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row mt-5">
+        <div class="col-12">
+          <h3 class="mb-4">Notre Sélection de Mouton</h3>
+          <div class="row">
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1543943481-7c0c45b21c02?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Gigot d'agneau">
+                <div class="card-body">
+                  <h5 class="card-title">Gigot d'Agneau</h5>
+                  <p class="card-text">Gigot tendre et savoureux, parfait pour les repas de fête.</p>
+                  <p class="fw-bold text-primary">24,90 €/kg</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1592417817036-13d6e348e028?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Côtelettes d'agneau">
+                <div class="card-body">
+                  <h5 class="card-title">Côtelettes d'Agneau</h5>
+                  <p class="card-text">Côtelettes persillées, idéales pour grillade.</p>
+                  <p class="fw-bold text-primary">27,50 €/kg</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4">
+              <div class="card product-card">
+                <img src="https://images.unsplash.com/photo-1622542077676-1c81d1a3645f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Épaule d'agneau">
+                <div class="card-body">
+                  <h5 class="card-title">Épaule d'Agneau</h5>
+                  <p class="card-text">Épaule fondante, parfaite pour la cuisson lente.</p>
+                  <p class="fw-bold text-primary">21,90 €/kg</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row mt-5">
+        <div class="col-lg-6">
+          <h3 class="mb-4">Valeurs Nutritionnelles</h3>
+          <p>La viande de mouton est riche en protéines de haute qualité, en fer héminique facilement absorbable et en vitamines B essentielles.</p>
+          
+          <table class="nutrition-table mt-4">
+            <tr>
+              <th>Nutriment</th>
+              <th>Valeur pour 100g</th>
+            </tr>
+            <tr>
+              <td>Calories</td>
+              <td>234 kcal</td>
+            </tr>
+            <tr>
+              <td>Protéines</td>
+              <td>25 g</td>
+            </tr>
+            <tr>
+              <td>Lipides</td>
+              <td>14 g</td>
+            </tr>
+            <tr>
+              <td>Fer</td>
+              <td>1.9 mg (11% AJR)</td>
+            </tr>
+            <tr>
+              <td>Zinc</td>
+              <td>4.5 mg (30% AJR)</td>
+            </tr>
+            <tr>
+              <td>Vitamine B12</td>
+              <td>2.6 mcg (108% AJR)</td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="mb-4">Conseils de Préparation</h3>
+          <p>Pour sublimer le goût unique du mouton, nous vous recommandons:</p>
+          <ul class="specs-list">
+            <li><i class="fas fa-lightbulb"></i> Laisser la viande à température ambiante avant cuisson</li>
+            <li><i class="fas fa-lightbulb"></i> Mariner avec de l'ail, du romarin et de l'huile d'olive</li>
+            <li><i class="fas fa-lightbulb"></i> Cuisson lente à basse température pour les morceaux à braiser</li>
+            <li><i class="fas fa-lightbulb"></i> Cuisson rapide à feu vif pour les côtelettes et grillades</li>
+            <li><i class="fas fa-lightbulb"></i> Laisser reposer la viande après cuisson pour redistribuer les jus</li>
+            <li><i class="fas fa-lightbulb"></i> Accompagner de menthe fraîche pour équilibrer les saveurs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products Section -->
+  <section class="related-products">
+    <div class="container">
+      <h2 class="text-center mb-5">Découvrez aussi</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/vue-de-face-poulet-cru-frais-sur-cuisine-bleu-fonce-repas-restaurant-photo-animal-nourriture-poulet-viande-couleur-ferme.jpg" class="card-img-top" alt="Volailles">
+            <div class="card-body">
+              <h5 class="card-title">Nos Volailles</h5>
+              <p class="card-text">Découvrez notre sélection de volailles élevées en plein air.</p>
+              <a href="volailles.html" class="btn btn-primary">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/vue-rapprochee-des-viandes-rouges-crues-fraiches-sur-une-planche-a-decouper-en-bois-marron-et-des-ails-de-couteau-sur-fond-de-couleur-sombre.jpg" class="card-img-top" alt="Viandes de boeuf">
+            <div class="card-body">
+              <h5 class="card-title">Nos Viandes de Bœuf</h5>
+              <p class="card-text">Bœuf tendre et juteux, provenant des meilleurs élevages.</p>
+              <a href="boeuf.html" class="btn btn-primary">En savoir more</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card product-card">
+            <img src="image/i180162-la-viande.jpeg" class="card-img-top" alt="Viandes de chèvre">
+            <div class="card-body">
+              <h5 class="card-title">Nos Viandes de Chèvre</h5>
+              <p class="card-text">Chèvre tendre et savoureuse, parfaite pour des plats traditionnels.</p>
+              <a href="chevre.html" class="btn btn-primary">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>À propos de nous</h5>
+          <p>Boucherie artisanale proposant des viandes de qualité supérieure depuis 2010.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Liens rapides</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Accueil</a></li>
+            <li><a href="Produits.html" class="text-white">Produits</a></li>
+            <li><a href="Contact.html" class="text-white">Contact</a></li>
+            <li><a href="À propos.html" class="text-white">À propos</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <address>
+            <i class="fas fa-map-marker-alt me-2"></i> 123 Rue de la Boucherie, Paris<br>
+            <i class="fas fa-phone me-2"></i> +33 1 23 45 67 89<br>
+            <i class="fas fa-envelope me-2"></i> contact@monboucher.com
+          </address>
+        </div>
+      </div>
+      <hr class="my-4">
+      <p>&copy; 2023 Mon Boucher. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

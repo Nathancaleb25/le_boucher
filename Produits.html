@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Produit</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: rgb(236, 184, 87);
+            --primary-hover: rgb(240, 160, 12);
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #212529;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #212529;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+        
+        .search-bar-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.125);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .product-price {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .product-title {
+            color: #34495e;
+            min-height: 42px;
+        }
+        
+        .badge-new {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: #212529;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .wishlist-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #adb5bd;
+            background: rgba(255, 255, 255, 0.7);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+        }
+        
+        .wishlist-icon:hover, .wishlist-icon.active {
+            color: #e74c3c;
+        }
+        
+        .rating {
+            color: #f39c12;
+            font-size: 0.85rem;
+        }
+        
+        .filter-section {
+            background-color: #f8f9fa;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #34495e;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-dropdown {
+            width: 320px;
+        }
+        
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .price-slider .noUi-connect {
+            background: var(--primary-color);
+        }
+        
+        .price-slider .noUi-handle {
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        
+        .product-quantity {
+            width: 70px;
+        }
+        
+        .cart-total {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+        
+        .sticky-filter {
+            position: sticky;
+            top: 90px;
+            z-index: 100;
+        }
+        
+        .cart-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        
+        .remove-item {
+            color: #dc3545;
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.6.0/nouislider.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo-removebg-preview.png" alt="Logo">
+            </a>
+            <button class="navbar-toggler" data-bs-toggle="collapse"
+                    data-bs-target="#nav" aria-controls="nav"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="nav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Produits.html">Produits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contacts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="À propos.html">À propos</a></li>
+                </ul>
+                
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item me-2">
+                        <a class="btn" href="Connexion.html" style="color: rgb(236, 184, 87); border-color: rgb(240, 160, 12);">Connexion</a>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="btn" href="Inscription.html" style="background-color: rgb(236, 184, 87); color: #212529;">Inscription</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link position-relative" href="#" id="cartDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end cart-dropdown" aria-labelledby="cartDropdown">
+                            <li class="dropdown-header p-3 border-bottom">
+                                <h6 class="m-0">Votre Panier</h6>
+                            </li>
+                            <li>
+                                <div class="cart-items-container">
+                                    <div class="empty-cart">
+                                        <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                                        <p>Votre panier est vide</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-between p-3">
+                                    <span class="cart-total">Total: 0,00 €</span>
+                                    <a href="panier.html" class="btn btn-primary btn-sm">Voir le panier</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-primary text-white text-center py-4">
+        <div class="container">
+            <h1 class="fs-2">Nos Produits</h1>
+            <p class="mb-2">Découvrez notre vaste sélection d'articles de qualité.</p>
+            
+            <div class="search-bar-container">
+                <form class="d-flex" role="search" id="searchForm">
+                    <div class="input-group">
+                        <input class="form-control me-2 search-bar-input" type="search" placeholder="Rechercher des produits..." aria-label="Search" id="searchInput">
+                        <button class="btn btn-outline-light" type="submit">
+                            <i class="fas fa-search"></i> Recherche
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <!-- Filtres -->
+            <div class="col-md-3">
+                <div class="filter-section sticky-filter">
+                    <h5 class="filter-title">Filtres</h5>
+                    
+                    <div class="mb-4">
+                        <h6>Catégories</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-category" type="checkbox" value="bouteilles" id="category1">
+                            <label class="form-check-label" for="category1">Bouteilles</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-category" type="checkbox" value="accessoires" id="category2">
+                            <label class="form-check-label" for="category2">Accessoires de bureau</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-category" type="checkbox" value="organisation" id="category3">
+                            <label class="form-check-label" for="category3">Organisation</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Prix</h6>
+                        <div id="price-slider" class="price-slider mb-3"></div>
+                        <div class="d-flex justify-content-between">
+                            <span id="price-min">0 €</span>
+                            <span id="price-max">100 €</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Notes</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-rating" type="radio" name="ratingFilter" id="rating4" value="4">
+                            <label class="form-check-label" for="rating4">
+                                <span class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i> et plus
+                                </span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-rating" type="radio" name="ratingFilter" id="rating3" value="3">
+                            <label class="form-check-label" for="rating3">
+                                <span class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i> et plus
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100 mb-2" id="applyFilters">Appliquer les filtres</button>
+                    <button class="btn btn-outline-secondary w-100" id="resetFilters">Réinitialiser</button>
+                </div>
+            </div>
+            
+            <!-- Produits -->
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <p class="mb-0" id="productCount">12 produits trouvés</p>
+                    <div>
+                        <select class="form-select form-select-sm" id="sortSelect">
+                            <option value="default">Trier par: Pertinence</option>
+                            <option value="price_asc">Prix: croissant</option>
+                            <option value="price_desc">Prix: décroissant</option>
+                            <option value="rating">Meilleures notes</option>
+                            <option value="name">Nom A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row g-4" id="productsContainer">
+                    <!-- Les produits seront chargés dynamiquement par JavaScript -->
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-5">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Suivant</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast pour les notifications -->
+    <div class="toast-container">
+        <div id="addedToCartToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i> Produit ajouté au panier!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- NoUiSlider -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.6.0/nouislider.min.js"></script>
+
+   <script src="/js/script.js"></script>
+</body>
+</html>

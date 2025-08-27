@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Boucher - Boucherie de qualité</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+  <!-- barre de navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="image/logo-removebg-preview.png" alt="Logo Mon Boucher">
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse"
+              data-bs-target="#nav" aria-controls="nav"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="Produits.html">Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contacts</a></li>
+          <li class="nav-item"><a class="nav-link" href="À propos.html">À propos</a></li>
+        </ul>
+        
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item me-2">
+            <a class="btn btn-outline-primary" href="Connexion.html">Connexion</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary" href="Inscription.html">Inscription</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section text-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-4">Bienvenue chez Mon Boucher</h1>
+      <p class="lead mb-5">Découvrez des viandes de qualité exceptionnelle, sélectionnées avec soin pour votre plaisir culinaire</p>
+      <a href="#products" class="btn btn-primary btn-lg px-5 py-3">Découvrir nos produits</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Produits Frais</h3>
+            <p>Des viandes fraîches et de qualité supérieure, livrées quotidiennement pour garantir fraîcheur et saveur.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h3>Livraison Rapide</h3>
+            <p>Service de livraison efficace pour vous apporter vos produits préférés directement à votre porte.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>Qualité Premium</h3>
+            <p>Sélection rigoureuse de nos viandes pour vous offrir le meilleur rapport qualité-prix du marché.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="container py-5">
+    <h2 class="text-center section-title">Nos Catégories de Viandes</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/vue-de-face-poulet-cru-frais-sur-cuisine-bleu-fonce-repas-restaurant-photo-animal-nourriture-poulet-viande-couleur-ferme.jpg" class="card-img-top" alt="Volailles">
+          <div class="card-body">
+            <h5 class="card-title">Nos Volailles</h5>
+            <p class="card-text">
+              Découvrez notre sélection de volailles fraîches et savoureuses, élevées avec soin en plein air.
+            </p>
+            <a href="volailles.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/vue-rapprochee-des-viandes-rouges-crues-fraiches-sur-une-planche-a-decouper-en-bois-marron-et-des-ails-de-couteau-sur-fond-de-couleur-sombre.jpg" class="card-img-top" alt="Viandes de boeuf">
+          <div class="card-body">
+            <h5 class="card-title">Nos Viandes de Bœuf</h5>
+            <p class="card-text">Bœuf tendre et juteux, provenant des meilleurs élevages et vieilli pour perfectionner sa saveur.</p>
+            <a href="boeuf.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/trois-steaks-de-viande-fraiche-avec-table-en-bois-de-papier-craft-blanc-os.jpg" class="card-img-top" alt="Viandes de mouton">
+          <div class="card-body">
+            <h5 class="card-title">Nos Viandes de Mouton</h5>
+            <p class="card-text">Mouton savoureux et tendre, élevé en prairie pour une qualité et un goût exceptionnels.</p>
+            <a href="mouton.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/téléchargement (1).jpeg" class="card-img-top" alt="Viandes de porc">
+          <div class="card-body">
+            <h5 class="card-title">Nos Viandes de Porc</h5>
+            <p class="card-text">Porc de qualité supérieure, issu d'élevages responsables pour une viande tendre et goûteuse.</p>
+            <a href="porc.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/i180162-la-viande.jpeg" class="card-img-top" alt="Viandes de chèvre">
+          <div class="card-body">
+            <h5 class="card-title">Nos Viandes de Chèvre</h5>
+            <p class="card-text">Chèvre tendre et savoureuse, parfaite pour des plats traditionnels ou une touche d'exotisme.</p>
+            <a href="chevre.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <img src="image/lapin1.webp" class="card-img-top" alt="Viandes de lapin">
+          <div class="card-body">
+            <h5 class="card-title">Nos Viandes de Lapin</h5>
+            <p class="card-text">Lapin tendre et délicat, une viande maigre et savoureuse pour des recettes raffinées.</p>
+            <a href="lapin.html" class="btn btn-primary">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonial-section">
+    <div class="container">
+      <h2 class="text-center section-title text-white">Ce que disent nos clients</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="text-center mb-4">
+              <i class="fas fa-quote-left fa-2x text-warning"></i>
+            </div>
+            <p class="fst-italic">"La qualité de la viande est exceptionnelle. Je suis un client fidèle depuis plus de 5 ans maintenant."</p>
+            <div class="d-flex align-items-center mt-4">
+              <div>
+                <h5 class="mb-0">Michel D.</h5>
+                <small>Client fidèle</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="text-center mb-4">
+              <i class="fas fa-quote-left fa-2x text-warning"></i>
+            </div>
+            <p class="fst-italic">"Service client remarquable et produits toujours frais. Je recommande vivement cette boucherie."</p>
+            <div class="d-flex align-items-center mt-4">
+              <div>
+                <h5 class="mb-0">Sophie L.</h5>
+                <small>Nouvelle cliente</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="text-center mb-4">
+              <i class="fas fa-quote-left fa-2x text-warning"></i>
+            </div>
+            <p class="fst-italic">"Le goût de la viande est incomparable. On sent vraiment la différence avec les produits de supermarché."</p>
+            <div class="d-flex align-items-center mt-4">
+              <div>
+                <h5 class="mb-0">Pierre M.</h5>
+                <small>Gourmet</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section bg-light">
+    <div class="container text-center">
+      <h2 class="section-title">Restez informé</h2>
+      <p class="lead mb-4">Inscrivez-vous à notre newsletter pour recevoir nos offres exclusives et actualités</p>
+      <form class="newsletter-form">
+        <div class="input-group mb-3">
+          <input type="email" class="form-control form-control-lg" placeholder="Votre adresse email" aria-label="Votre adresse email">
+          <button class="btn btn-primary" type="submit">S'inscrire</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>À propos de nous</h5>
+          <p>Boucherie artisanale proposant des viandes de qualité supérieure depuis 2010.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Liens rapides</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Accueil</a></li>
+            <li><a href="Produits.html" class="text-white">Produits</a></li>
+            <li><a href="Contact.html" class="text-white">Contact</a></li>
+            <li><a href="À propos.html" class="text-white">À propos</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <address>
+            <i class="fas fa-map-marker-alt me-2"></i> 123 Rue de la Boucherie, Paris<br>
+            <i class="fas fa-phone me-2"></i> +33 1 23 45 67 89<br>
+            <i class="fas fa-envelope me-2"></i> contact@monboucher.com
+          </address>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="social-icons mb-4">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+      <p>&copy; 2023 Mon Boucher. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scripts personnalisés -->
+  <script>
+    // Animation pour le scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      // Ajouter une animation douce pour le défilement
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
